@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <meta
+      name="description"
+      content="Give every cut a source. A private, browser-based workspace for source cards, timestamped links, and shareable source pages."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: https: http:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SourceCut — Give every cut a source.</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c04432'/%3E%3Cpath d='M22 17h-7v30h7M42 17h7v30h-7M36 20l-8 24' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header shell">
+      <a class="brand" href="./" aria-label="SourceCut home"
+        ><svg viewBox="0 0 30 28" aria-hidden="true">
+          <path d="M8 4 25 14 8 24Z" /></svg
+        >SourceCut</a
+      >
+      <a
+        class="github-link"
+        href="https://github.com/erossx/sourcecut"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15 15 5M5 5h10v10" /></svg
+      ></a>
+    </header>
+    <main class="shell">
+      <section class="intro" aria-labelledby="headline">
+        <div>
+          <h1 id="headline">
+            Give every cut<br class="mobile-break" />
+            a source.
+          </h1>
+          <p>
+            Make source cards, timestamped links, and a page your audience can
+            check.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button id="load-demo" class="button secondary">
+            Load demo <span aria-hidden="true">↻</span></button
+          ><button id="add-source" class="button primary">
+            <span aria-hidden="true">+</span> Add source
+          </button>
+        </div>
+      </section>
+      <section class="workspace" aria-label="Source editor">
+        <div class="preview-column">
+          <div class="project-line">
+            <button
+              id="project-settings"
+              class="project-title"
+              title="Edit project settings"
+            >
+              <span id="project-title">Loading project…</span
+              ><svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m12 4 4 4M4 16l1-5L14 2l4 4-9 9-5 1Z" />
+              </svg></button
+            ><span id="media-label" class="micro">DEMO PROJECT</span>
+          </div>
+          <div class="video-frame" id="video-frame">
+            <video
+              id="video"
+              playsinline
+              preload="auto"
+              poster="./demo-poster.jpg"
+              aria-label="Project video preview"
+            ></video>
+            <div id="empty-preview" class="empty-preview" hidden>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="28" rx="3" />
+                <path d="m20 17 12 7-12 7Z" />
+              </svg>
+              <h2>Your next cut starts here.</h2>
+              <p>Choose a video to preview your source cards.</p>
+              <button id="empty-video" class="button light">
+                Choose video
+              </button>
+            </div>
+            <div id="source-overlay" class="source-overlay" hidden>
+              <div>
+                <span class="overlay-label">SOURCE</span
+                ><strong id="overlay-publisher"></strong
+                ><span id="overlay-time" class="mono"></span>
+              </div>
+              <div>
+                <span id="overlay-title"></span>
+                <p id="overlay-quote"></p>
+              </div>
+            </div>
+            <button id="big-play" class="big-play" aria-label="Play preview">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 12 7-12 7Z" />
+              </svg>
+            </button>
+          </div>
+          <div class="transport">
+            <button id="play" class="icon-button" aria-label="Play" disabled>
+              <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 12 7-12 7Z" />
+              </svg></button
+            ><output id="current-time" class="mono">0:00</output
+            ><span class="time-divider">/</span
+            ><span id="duration" class="mono">0:24</span>
+            <div class="transport-spacer"></div>
+            <button id="mute" class="icon-button" aria-label="Mute audio">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m11 5-6 5H2v4h3l6 5V5ZM15 8c3 2 3 6 0 8M18 5c5 4 5 10 0 14"
+                />
+              </svg></button
+            ><button
+              id="fullscreen"
+              class="icon-button"
+              aria-label="Full screen"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="timeline-wrap">
+            <label for="seek" class="sr-only">Seek video</label
+            ><input
+              id="seek"
+              class="seek"
+              type="range"
+              min="0"
+              max="24"
+              step="0.1"
+              value="0"
+              aria-valuetext="0:00"
+            />
+            <div
+              id="timeline"
+              class="timeline"
+              aria-label="Source intervals"
+            ></div>
+            <div id="timeline-ticks" class="timeline-ticks mono"></div>
+          </div>
+          <div class="media-actions">
+            <button id="choose-video" class="text-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="2" y="5" width="11" height="10" rx="1" />
+                <path d="m13 8 5-3v10l-5-3" /></svg
+              >Choose your video</button
+            ><span>Stays on your device.</span>
+          </div>
+        </div>
+        <aside class="sources-panel" aria-label="Sources">
+          <div class="sources-heading">
+            <h2>Sources <span id="source-count">03</span></h2>
+            <span class="micro">LINKED TO YOUR CUT</span>
+          </div>
+          <div id="source-list" class="source-list"></div>
+          <div id="sources-empty" class="sources-empty" hidden>
+            <p>A good story has a paper trail.</p>
+            <span>Add an original link and choose when it appears.</span
+            ><button id="empty-add" class="text-button">
+              + Add your first source
+            </button>
+          </div>
+          <p class="source-hint">Click a timecode to jump to the moment.</p>
+        </aside>
+      </section>
+      <section class="exports" aria-label="Export project">
+        <div class="exports-heading">
+          <h2>Export</h2>
+          <div class="project-tools">
+            <button id="new-project" class="text-button">New project</button
+            ><button id="import-project" class="text-button">
+              Import JSON
+            </button>
+          </div>
+        </div>
+        <div class="export-grid">
+          <button class="export-tile" data-export="cards">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="m3 10 13-7 13 7-13 7-13-7Zm0 6 13 7 13-7M3 22l13 7 13-7"
+              /></svg
+            ><span
+              ><strong>Source cards</strong
+              ><small>Reusable cards for your video.</small></span
+            ><svg class="tile-arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+          <button class="export-tile" data-export="description">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="6" width="28" height="21" rx="5" />
+              <path d="m13 11 8 5-8 5Z" /></svg
+            ><span
+              ><strong>YouTube description</strong
+              ><small>A ready-to-paste description with sources.</small></span
+            ><svg class="tile-arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+          <button class="export-tile" data-export="page">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M7 2h12l7 8v20H7V2Zm12 0v9h7M12 16h10M12 21h10M12 26h7"
+              /></svg
+            ><span
+              ><strong>Sources page</strong
+              ><small
+                >A clean, standalone page listing all sources.</small
+              ></span
+            ><svg class="tile-arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+          <button class="export-tile" data-export="json">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m10 7-8 9 8 9M22 7l8 9-8 9M19 3l-6 26" /></svg
+            ><span
+              ><strong>Project JSON</strong
+              ><small
+                >The full project data: sources, cuts, metadata.</small
+              ></span
+            ><svg class="tile-arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <input id="video-file" type="file" accept="video/*" hidden /><input
+      id="json-file"
+      type="file"
+      accept=".json,application/json"
+      hidden
+    />
+    <div
+      id="notice"
+      class="notice"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+    <dialog id="source-dialog">
+      <form id="source-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="micro">THE PAPER TRAIL</p>
+            <h2 id="source-dialog-title">Add a source</h2>
+          </div>
+          <button
+            type="button"
+            class="close-dialog icon-button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Source title<input
+            name="title"
+            maxlength="300"
+            required
+            placeholder="The article, video, or research behind your cut"
+        /></label>
+        <div class="field-row">
+          <label
+            >Publisher<input
+              name="publisher"
+              maxlength="160"
+              required
+              placeholder="Who published it?" /></label
+          ><label
+            >Original URL<input
+              name="url"
+              type="url"
+              maxlength="4096"
+              required
+              placeholder="https://…"
+          /></label>
+        </div>
+        <label
+          >Quote or summary<textarea
+            name="quote"
+            maxlength="3000"
+            rows="3"
+            placeholder="The detail your audience should see"
+          ></textarea>
+        </label>
+        <fieldset>
+          <legend>In your video <span>When the card appears</span></legend>
+          <div class="field-row">
+            <label
+              >Start<input
+                name="start"
+                required
+                inputmode="numeric"
+                placeholder="0:00" /></label
+            ><label
+              >End<input
+                name="end"
+                required
+                inputmode="numeric"
+                placeholder="0:06"
+            /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>
+            In the original <span>Optional · independent of your cut</span>
+          </legend>
+          <div class="field-row">
+            <label
+              >Start<input
+                name="sourceStart"
+                inputmode="numeric"
+                placeholder="Optional" /></label
+            ><label
+              >End<input
+                name="sourceEnd"
+                inputmode="numeric"
+                placeholder="Optional"
+            /></label>
+          </div>
+        </fieldset>
+        <p class="form-note">
+          Use seconds, MM:SS, or HH:MM:SS. YouTube originals open at their
+          source start time.
+        </p>
+        <p id="source-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button
+            id="delete-source"
+            class="text-button danger"
+            type="button"
+            hidden
+          >
+            Delete source</button
+          ><span></span
+          ><button type="button" class="button secondary close-dialog">
+            Cancel</button
+          ><button type="submit" class="button primary">Save source</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="project-dialog">
+      <form id="project-form">
+        <div class="dialog-heading">
+          <h2>Project settings</h2>
+          <button
+            type="button"
+            class="close-dialog icon-button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Project title<input name="title" required maxlength="300" /></label
+        ><label
+          >Published video URL <span class="optional">Optional</span
+          ><input
+            name="videoUrl"
+            type="url"
+            maxlength="4096"
+            placeholder="https://youtube.com/watch?v=…"
+        /></label>
+        <p class="form-note">
+          Used in your exported source page. Choose a local video in the editor
+          to preview source cards.
+        </p>
+        <p id="project-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <span></span
+          ><button type="button" class="button secondary close-dialog">
+            Cancel</button
+          ><button type="submit" class="button primary">Save project</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="export-dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="micro">TAKE THE SOURCES WITH YOU</p>
+          <h2>Export your project</h2>
+        </div>
+        <button class="close-dialog icon-button" aria-label="Close">×</button>
+      </div>
+      <div class="export-list">
+        <button data-export="json">
+          <span
+            ><strong>Project file</strong
+            ><small
+              >Editable source metadata. Import it to keep working.</small
+            ></span
+          ><span class="file-type">.JSON ↓</span></button
+        ><button data-export="cards">
+          <span
+            ><strong>Source cards</strong
+            ><small
+              >Transparent 1920 × 1080 SVGs, one for every source.</small
+            ></span
+          ><span class="file-type">.ZIP ↓</span></button
+        ><button data-export="description">
+          <span
+            ><strong>Video description</strong
+            ><small>Timecodes and original links, ready to paste.</small></span
+          ><span class="file-type">.TXT ↓</span></button
+        ><button data-export="page">
+          <span
+            ><strong>Standalone source page</strong
+            ><small>A complete page you can open or host anywhere.</small></span
+          ><span class="file-type">.HTML ↓</span>
+        </button>
+      </div>
+      <p class="form-note">
+        Your video stays on your device. Exports contain source metadata and
+        cards, not your video file.
+      </p>
+    </dialog>
+    <dialog id="new-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2>Start a new project?</h2>
+          <button class="icon-button" value="cancel" aria-label="Close">
+            ×
+          </button>
+        </div>
+        <p class="form-note">
+          Export your current project first if you want to keep it. This browser
+          workspace is not saved automatically.
+        </p>
+        <div class="dialog-actions">
+          <span></span
+          ><button class="button secondary" value="cancel">Cancel</button
+          ><button class="button primary" value="new">New project</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

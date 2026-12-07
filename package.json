@@ -1,0 +1,9 @@
+{
+  "name": "sourcecut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source cards, timestamped original links, and a standalone source page for any video",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

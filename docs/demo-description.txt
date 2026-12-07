@@ -1,0 +1,9 @@
+SourceCut · Qwen4 source walkthrough
+
+Sources / 출처
+0:01 Qwen4-35B-A3B model card — Qwen
+https://huggingface.co/Qwen/Qwen4-35B-A3B
+0:09 Welcome Qwen 4: Cutting-edge intelligence on-device — Hugging Face
+https://huggingface.co/blog/qwen4
+0:17 Qwen4-35B-A3B-oQ4e-mtp — MLX Community
+https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp

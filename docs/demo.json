@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "title": "SourceCut · Qwen4 source walkthrough",
+  "videoUrl": "https://erossx.github.io/sourcecut/demo.mp4",
+  "sources": [
+    {
+      "id": "qwen-model",
+      "title": "Qwen4-35B-A3B model card",
+      "publisher": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "quote": "Number of Parameters: 35B with 3B activated",
+      "start": 1,
+      "end": 7
+    },
+    {
+      "id": "hf-architecture",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/blog/qwen4",
+      "quote": "Each token reads just 16 rows of the PLE table.",
+      "start": 9,
+      "end": 15
+    },
+    {
+      "id": "mlx-memory",
+      "title": "Qwen4-35B-A3B-oQ4e-mtp",
+      "publisher": "MLX Community",
+      "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "quote": "N-gram table in memory (default): 35.2 GB / 32.8 GiB; SSD N-gram Offload on: 22.4 GB / 20.9 GiB.",
+      "start": 17,
+      "end": 23
+    }
+  ]
+}
